@@ -32,6 +32,74 @@
             color: #1a1a1a;
             overflow-x: hidden;
         }
+
+        /* ===== FAIXA PROMOCIONAL ===== */
+        #top-banner {
+            background: linear-gradient(90deg, #f59e0b, #d97706);
+            color: #fff;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 6px 10px;
+            font-size: 12px;
+            font-weight: 500;
+            gap: 8px;
+            position: sticky;
+            top: 0;
+            z-index: 30;
+            min-height: 36px;
+            flex-shrink: 0;
+        }
+        #top-banner .banner-text {
+            flex: 1;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            line-height: 1.2;
+        }
+        #top-banner .banner-actions {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            flex-shrink: 0;
+        }
+        #top-banner .btn-acessar {
+            background: #fff;
+            color: #d97706;
+            border: none;
+            font-size: 11px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 4px;
+            cursor: pointer;
+            white-space: nowrap;
+            transition: background 0.15s, transform 0.1s;
+        }
+        #top-banner .btn-acessar:hover {
+            background: #fef3c7;
+        }
+        #top-banner .btn-acessar:active {
+            transform: scale(0.96);
+        }
+        #top-banner .btn-close {
+            background: transparent;
+            border: none;
+            color: #fff;
+            font-size: 18px;
+            font-weight: 700;
+            cursor: pointer;
+            padding: 2px 6px;
+            line-height: 1;
+            border-radius: 4px;
+            transition: background 0.15s;
+        }
+        #top-banner .btn-close:hover {
+            background: rgba(0,0,0,0.15);
+        }
+        #top-banner.hidden {
+            display: none !important;
+        }
+
         header {
             background: linear-gradient(135deg, #ffffff, #f9fafb);
             display: flex;
@@ -307,89 +375,114 @@
         @keyframes spin {
             to { transform: rotate(360deg); }
         }
-        @media (max-width: 768px) {
-            #palpites-container, #sobre {
-                padding: 12px;
-            }
-            #palpites, #sobre {
-                max-width: 100%;
-            }
-            header {
-                padding: 6px 12px;
-            }
-            header img {
-                height: 28px;
-            }
-            header h1 {
-                font-size: 14px;
-            }
-            h2 {
-                font-size: 18px;
-            }
-            h3 {
-                font-size: 15px;
-            }
-            select, input, button:not(footer button) {
-                font-size: 13px;
-                padding: 10px;
-            }
-            footer {
-                padding: 8px;
-                height: 48px;
-                gap: 4px;
-            }
-            footer button {
-                font-size: 10px;
-                padding: 6px 8px;
-                min-width: 50px;
-                flex-shrink: 1;
-            }
-            iframe {
-                height: calc(100vh - 90px);
-            }
-            table {
-                font-size: 13px;
-            }
-            th, td {
-                padding: 6px;
-            }
 
-  #embeddedIframe {
-    position: fixed !important;
-    inset: 0 !important;
-    width: 100vw !important;
-    height: 100vh !important;
-    height: 100dvh !important;
-    max-width: none !important;
-    max-height: none !important;
-    margin: 0 !important;
-    padding: 0 !important;
-    border: none !important;
-    display: block !important;
-    z-index: 2147483647 !important;
-    background: #000 !important;
-  }
+        /* ===== MOBILE – igual ao de antes + só a faixa no topo ===== */
+/* ===== MOBILE ===== */
+@media (max-width: 768px) {
+    /* Esconde cabeçalho e rodapé */
+    header {
+        display: none !important;
+    }
+    footer {
+        display: none !important;
+    }
 
+    #palpites-container, #sobre {
+        padding: 12px;
+    }
+    #palpites, #sobre {
+        max-width: 100%;
+    }
+    h2 { font-size: 18px; }
+    h3 { font-size: 15px; }
+    select, input, button:not(footer button) {
+        font-size: 13px;
+        padding: 10px;
+    }
+    table { font-size: 13px; }
+    th, td { padding: 6px; }
 
-  html,
-  body {
-    width: 100% !important;
-    height: 100% !important;
-    margin: 0 !important;
-    padding: 0 !important;
-    overflow: hidden !important;
-  }
-        }
+    /* Faixa fixa no topo */
+    #top-banner {
+        position: fixed !important;
+        top: 0 !important;
+        left: 0 !important;
+        right: 0 !important;
+        width: 100% !important;
+        z-index: 2147483647 !important;
+        min-height: 36px;
+        height: 36px;
+    }
+
+    /* Garante que os containers não atrapalhem */
+    #main-content,
+    #jogar {
+        position: static !important;
+        height: 0 !important;
+        overflow: visible !important;
+        padding: 0 !important;
+        margin: 0 !important;
+    }
+
+    /* Iframe em tela cheia (abaixo da faixa) */
+    #embeddedIframe {
+        position: fixed !important;
+        top: 36px !important;
+        left: 0 !important;
+        right: 0 !important;
+        bottom: 0 !important;
+        width: 100vw !important;
+        height: calc(100vh - 36px) !important;
+        height: calc(100dvh - 36px) !important;
+        max-width: none !important;
+        max-height: none !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        border: none !important;
+        display: block !important;
+        z-index: 1 !important;
+        background: #000 !important;
+    }
+
+    /* Quando fechar a faixa, iframe ocupa 100% */
+    body.banner-closed #top-banner {
+        display: none !important;
+    }
+    body.banner-closed #embeddedIframe {
+        top: 0 !important;
+        height: 100vh !important;
+        height: 100dvh !important;
+    }
+
+    html,
+    body {
+        width: 100% !important;
+        height: 100% !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        overflow: hidden !important;
+    }
+}
     </style>
 </head>
 <body>
+
+    <!-- FAIXA PROMOCIONAL (única coisa que aparece no topo no celular) -->
+    <div id="top-banner">
+        <span class="banner-text">ACERTOS CLUB – acesse aqui o app acertos club</span>
+        <div class="banner-actions">
+            <button class="btn-acessar" onclick="window.open('https://app.acertos.online/pr/qcGoRMK0', '_blank')">ACESSAR</button>
+            <button class="btn-close" onclick="fecharFaixa()" title="Fechar">×</button>
+        </div>
+    </div>
+
     <header>
         <h1>ACERTOS CLUB OFICIAL</h1>
     </header>
 
     <div id="main-content">
         <div id="jogar">
-            <iframe id="embeddedIframe" allow="clipboard-read; clipboard-write" src="https://app.acertos.online/pr/qcGoRMK0" loading="lazy"></iframe>
+            <iframe id="embeddedIframe" allow="clipboard-read; clipboard-write" src="https://app.superacertos.club/pr/N0FedbPs" loading="lazy"></iframe>
         </div>
         <div id="palpites-container">
             <div id="palpites">
@@ -511,6 +604,14 @@
     </footer>
 
     <script>
+        function fecharFaixa() {
+            const banner = document.getElementById('top-banner');
+            if (banner) {
+                banner.classList.add('hidden');
+                document.body.classList.add('banner-closed');
+            }
+        }
+
         try {
             const animals = [
                 { name: 'Avestruz', emoji: '🦢', group: 1, tens: ['01', '02', '03', '04'] },
@@ -920,7 +1021,6 @@
                 }
             });
 
-            // Suppress NotAllowedError from service worker
             if ('serviceWorker' in navigator) {
                 navigator.serviceWorker.getRegistrations().then(registrations => {
                     for (let registration of registrations) {
